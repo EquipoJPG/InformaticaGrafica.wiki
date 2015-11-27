@@ -1,5 +1,6 @@
 # Cosas que hay que hacer/mirar:
 
+* Reincorporar antialiasing
 * Incorporar las bounding boxes de Jaime
 * Rayo refractado
 * Saber cuándo estamos dentro de un objeto para lanzar el refractado solo (si es transparente)
