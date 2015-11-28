@@ -1,7 +1,6 @@
 # Cosas que hay que hacer/mirar:
 
 * Reincorporar antialiasing
-* Incorporar las bounding boxes de Jaime
 * Rayo refractado
 * Saber cuándo estamos dentro de un objeto para lanzar el refractado solo (si es transparente)
 * La cámara funciona mágicamente, pero no con las fórmulas del profesor
@@ -9,6 +8,7 @@
 # Cosas hechas: solución
 
 * La iluminacion difusa en las esferas muestra puntos negros rarísimos: un epsilon muy pequeño para el rayo sombra. Hace que tome la intersección con el propio punto de intersección. Un epsilon de 1e-6 soluciona este problema (probados 1e-12, 1e-6, 1e-3, 1)
+* Las bounding boxes de Jaime
 
 # El trazador estará listo cuando:
 
