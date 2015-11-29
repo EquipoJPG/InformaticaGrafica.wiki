@@ -8,7 +8,10 @@
 # Cosas hechas: solución
 
 * La iluminacion difusa en las esferas muestra puntos negros rarísimos: un epsilon muy pequeño para el rayo sombra. Hace que tome la intersección con el propio punto de intersección. Un epsilon de 1e-6 soluciona este problema (probados 1e-12, 1e-6, 1e-3, 1)
-* Las bounding boxes de Jaime
+* Las bounding boxes de Jaime: Se han introducido métodos en cada uno de los de los objetos para que devuelvan sus esquinas inferior y superior de tal forma que cada objeto primitivo (esfera, plano y triángulo) esté correctamente delimitado por una "caja" individual (imaginaria). Una forma compleja de tipo Figura, tendrá sus esquinas inferior y superior delimitadas por la mínima y la máxima de los objetos primitivos que contiene. Como una caja tiene como atributo privado una Figura, únicamente llamará a los métodos asociados a esta para obtener sus esquinas.
+De esta forma la caja tiene sus esquinas con las que comprobar si intersecta con un rayo dado. Si un rayo está dentro de las esquinas directamente se considera que intersecta con la caja.
+* Para mejorar la efectividad de las cajas (y del sistema en general) se ha hecho que el método interseccion e interseccionSombra devuelvan un nuevo tipo de objeto: Par. Este nuevo objeto contiene dos objetos dentro de él: una interseccion (Vector4) y un objeto con el que intersecciona (Objeto). Tal y como está programado, el Objeto de un Par solo puede ser un Triangulo, un Plano o una Esfera, ya que las Figuras y las Cajas llaman a cada uno de los objetos que contienen, nunca se devuelven a sí mismas (a diferencia de los objetos primitivos).
+
 
 # El trazador estará listo cuando:
 
