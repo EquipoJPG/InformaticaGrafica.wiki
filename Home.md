@@ -13,6 +13,7 @@ De esta forma la caja tiene sus esquinas con las que comprobar si intersecta con
 * Para mejorar la efectividad de las cajas (y del sistema en general) se ha hecho que el método interseccion e interseccionSombra devuelvan un nuevo tipo de objeto: Par. Este nuevo objeto contiene dos objetos dentro de él: una landa (Double) y un objeto con el que intersecciona (Objeto). Tal y como está programado, el Objeto de un Par solo puede ser un Triangulo, un Plano o una Esfera, ya que las Figuras y las Cajas llaman a cada uno de los objetos que contienen, nunca se devuelven a sí mismas (a diferencia de los objetos primitivos).
 * Se ha introducido un cronómetro para que cronometre la ejecución de el trazador en su totalidad. El método main ha sido renombrado a mainWork y el main se encarga de cronometrar a mainWork.
 * Se ha arreglado la chapuza de programación hecha para activar los flags de la clase Trazador desde una clase ajena asignando los valores a las variables públicas de la clase Trazador, así como usar el Epsilon de una clase ajena, de la siguiente forma: 1) El método rayoReflejado ahora recibe el épsilon como parámetro. 2) El método setFlags de la clase XMLFormatter ahora devuelve un array de booleanos con los flags, que se activarán en el Trazador o en el TrazadorCaja.
+* Se ha agregado al material un nuevo atributo para indicar el indice de refraccion. Hay que usarlo en Rayo Refractado.
 
 
 # El trazador estará listo cuando:
