@@ -1,7 +1,7 @@
 # Cosas que hay que hacer/mirar:
 
 * Reincorporar antialiasing
-* Rayo refractado
+* Rayo refractado (averiguar índice de refracción de salida)
 * Saber cuándo estamos dentro de un objeto para lanzar el refractado solo (si es transparente)
 * La cámara funciona mágicamente, pero no con las fórmulas del profesor
 
@@ -14,7 +14,8 @@ De esta forma la caja tiene sus esquinas con las que comprobar si intersecta con
 * Se ha introducido un cronómetro para que cronometre la ejecución de el trazador en su totalidad. El método main ha sido renombrado a mainWork y el main se encarga de cronometrar a mainWork.
 * Se ha arreglado la chapuza de programación hecha para activar los flags de la clase Trazador desde una clase ajena asignando los valores a las variables públicas de la clase Trazador, así como usar el Epsilon de una clase ajena, de la siguiente forma: 1) El método rayoReflejado ahora recibe el épsilon como parámetro. 2) El método setFlags de la clase XMLFormatter ahora devuelve un array de booleanos con los flags, que se activarán en el Trazador o en el TrazadorCaja.
 * Se ha agregado al material un nuevo atributo para indicar el indice de refraccion. Hay que usarlo en Rayo Refractado.
-
+* Rayo refractado no funcionaba, los objetos transparentes se veían opacos. Esto era debido a que el rayo transimitido lanzado desde el segundo punto de intersección de una esfera (la salida) se obtenía con la normal utilizada en la entrada, así el rayo obtenido volvía al punto del que vino y devolvía el color del propio objeto. La solución ha sido utilizar la normal negada.
+* Se veía una sombra a través de los objetos transparentes. La solución es ignorar las intersecciones con objetos transparentes en el momento de lanzar el rayo sombra hacia las fuentes de luz.
 
 # El trazador estará listo cuando:
 
@@ -24,7 +25,7 @@ De esta forma la caja tiene sus esquinas con las que comprobar si intersecta con
 * Haya 2-3 triángulos
 * Haya 2-3 planos
 * Haya una figura medianamente sencilla (se engloba dentro de los triángulos)
-* A todos los objetos de la escena se le apliquen matrices de transformación
+* A todos los objetos de la escena se le apliquen matrices de transformación afines
 * Funcione la luz ambiente
 * Funcione la componente difusa
 * Funcione la componente especular
